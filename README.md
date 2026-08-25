@@ -72,9 +72,13 @@ Gotham, avec votre kit webfont sous licence :
 
 Rien d'autre à changer. Jost, elle, vient de Google Fonts et se charge seule.
 
-Le bloc logo est reconstruit en CSS (pas d'image à héberger). Pour utiliser le
-vrai SVG, remplacer le `<span class="logo">…</span>` par
-`<img src="https://www.aasgard.fr/wp-content/uploads/2025/05/logo-aasgard.svg" alt="Aäsgard">`.
+Le logo est le **SVG officiel de la marque**, inliné dans `index.html` (classe
+`.logo`) et versionné à part dans `logo-aasgard.svg`. Il est inliné, et non
+chargé en `<img>`, pour une seule raison : la baseline « LA VIE AU COIN DU FEU »
+est passée en `currentColor`, ce qui la rend lisible en thème sombre. Le bloc
+noir et le tréma orange gardent les valeurs de la charte (`#111111`, `#FE9C02`).
+Pour mettre le logo à jour, remplacer le `<svg class="logo">…</svg>` en haut du
+`<body>` et refaire les deux ajustements ci-dessus.
 
 ## Comment ça marche
 
