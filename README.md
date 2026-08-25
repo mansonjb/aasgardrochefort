@@ -1,10 +1,10 @@
-# Aäsgard Rochefort — Arbitrage des sujets
+# Aäsgard Rochefort · Arbitrage des sujets
 
 Page statique d'arbitrage des **40 sujets social media** retenus pour la saison
 de chauffe 2026 (septembre → décembre). Chaque sujet se valide, se met en
 attente ou s'écarte, avec une note libre.
 
-Formats : **Post**, **Carrousel**, **Reel**. Pas de sujets blog — le blog est
+Formats : **Post**, **Carrousel**, **Reel**. Pas de sujets blog : le blog est
 géré au national.
 
 ## Mise en ligne sur GitHub Pages
@@ -14,7 +14,7 @@ git clone https://github.com/mansonjb/aasgardrochefort.git
 cd aasgardrochefort
 # copier index.html (et ce README) à la racine du dépôt
 git add index.html README.md
-git commit -m "Page d'arbitrage des sujets — saison de chauffe 2026"
+git commit -m "Page d'arbitrage des sujets, saison de chauffe 2026"
 git push
 ```
 
@@ -33,7 +33,7 @@ bloc `<style>`, dans `:root` :
 
 | Rôle | Nom charte | Hex |
 |---|---|---|
-| Primaire — CTA, aplats, filets | Pencil Me In | `#FE9C02` |
+| Primaire (CTA, aplats, filets) | Pencil Me In | `#FE9C02` |
 | Texte | Armour Wash | `#040202` |
 | Surface | White | `#FDFDFD` |
 | Noir | Black | `#111111` |
@@ -44,14 +44,14 @@ bloc `<style>`, dans `:root` :
 **Une règle à ne pas casser :** l'orange de marque plafonne à **2,07:1** de
 contraste sur blanc. Il ne peut donc jamais porter du texte sur fond clair, et
 on n'écrit jamais en blanc dessus. Sur un aplat orange, on écrit **en noir**
-(9,8:1) — c'est exactement ce que fait le logo. En thème sombre l'orange
+(9,8:1), c'est exactement ce que fait le logo. En thème sombre l'orange
 redevient lisible comme texte (9,4:1). Tout le reste en découle : le bouton
 « Copier mes réponses » et l'état « Oui » sont orange à texte noir, les filets
 et la jauge sont des aplats orange sans texte.
 
 Les quatre états (Oui / Peut-être / Non / À arbitrer) restent dans la palette de
 marque et se distinguent par la **clarté** : orange, gris, noir, gris clair.
-C'est volontaire — ça reste lisible en vision des couleurs déficiente, et chaque
+C'est volontaire : ça reste lisible en vision des couleurs déficiente, et chaque
 état porte de toute façon un pictogramme et un mot.
 
 ### Typographie
@@ -84,10 +84,10 @@ vrai SVG, remplacer le `<span class="logo">…</span>` par
   (`localStorage`). Rien n'est envoyé nulle part : GitHub Pages ne sert que des
   fichiers statiques, il n'y a pas de base de données.
 - **Trois façons de récupérer les réponses :**
-  - `Copier mes réponses` — un résumé texte lisible, avec les notes, à coller
+  - `Copier mes réponses` : un résumé texte lisible, avec les notes, à coller
     dans un mail ou un message. C'est la voie principale.
-  - `Télécharger .csv` — le tableau complet, ouvrable dans Excel.
-  - `Créer un lien` — une URL qui contient les décisions (sans les notes) ; en
+  - `Télécharger .csv` : le tableau complet, ouvrable dans Excel.
+  - `Créer un lien` : une URL qui contient les décisions (sans les notes) ; en
     l'ouvrant, les choix sont rechargés.
 - **Chacun son navigateur.** Deux personnes qui arbitrent sur deux machines ne
   voient pas les réponses l'une de l'autre. Pour fusionner, comparer les deux
@@ -105,7 +105,7 @@ du fichier :
 
 | Champ | Sens |
 |---|---|
-| `id` | identifiant court et **stable** — le changer efface l'arbitrage déjà fait sur ce sujet |
+| `id` | identifiant court et **stable**. Le changer efface l'arbitrage déjà fait sur ce sujet |
 | `t` | titre affiché |
 | `a` | angle : ce que dit le contenu, ou comment il est construit |
 | `p` | pilier éditorial, de `P1` à `P8` |
@@ -131,6 +131,6 @@ encore.
 
 ## À faire ensuite
 
-Le calendrier de production — semaines, opérations commerciales, partenariats,
-shootings photo — n'est volontairement pas dans cette page : il se construit une
+Le calendrier de production (semaines, opérations commerciales, partenariats,
+shootings photo) n'est volontairement pas dans cette page : il se construit une
 fois les sujets arbitrés.
