@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arbitrage des sujets — Aäsgard Rochefort</title>
+<meta name="description" content="Validez ou écartez les sujets social media proposés pour la saison de chauffe 2026.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23111111'/><circle cx='12' cy='11' r='2.6' fill='%23FE9C02'/><circle cx='20' cy='11' r='2.6' fill='%23FE9C02'/><rect x='7' y='19' width='18' height='2.4' fill='%23FDFDFD'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap">
+<style>
+/* =========================================================================
+   GOTHAM — police de labeur de la charte, sous licence Hoefler&Co, donc non
+   servie par Google Fonts. La pile ci-dessous l'utilise si elle est présente
+   sur la machine du lecteur, sinon Montserrat (géométrique, proche) prend le
+   relais. Pour servir la vraie Gotham : déposer le kit webfont sous licence
+   dans /fonts à côté de index.html et décommenter ce bloc.
+
+   @font-face{ font-family:"Gotham"; font-weight:400; font-display:swap;
+     src:url("fonts/Gotham-Book.woff2") format("woff2"); }
+   @font-face{ font-family:"Gotham"; font-weight:500; font-display:swap;
+     src:url("fonts/Gotham-Medium.woff2") format("woff2"); }
+   @font-face{ font-family:"Gotham"; font-weight:700; font-display:swap;
+     src:url("fonts/Gotham-Bold.woff2") format("woff2"); }
+   ========================================================================= */
+
+:root{
+  color-scheme: light;
+
+  /* --- Charte Aäsgard : valeurs exactes du brand book ------------------ */
+  --brand-primary:#FE9C02;   /* Pencil Me In — CTA, aplats, filets        */
+  --brand-text:#040202;      /* Armour Wash                               */
+  --brand-surface:#FDFDFD;   /* White                                     */
+  --brand-black:#111111;     /* Black                                     */
+  --brand-charcoal:#303131;  /* Charcoal                                  */
+  --brand-darkgrey:#525252;  /* Dark Grey                                 */
+  --brand-grey:#767676;      /* Grey                                      */
+  --brand-offwhite:#EDEBEE;  /* Off White                                 */
+
+  /* L'orange plafonne à 2,07:1 sur blanc : jamais de texte orange sur
+     fond clair, et jamais de texte blanc sur orange. Sur un aplat orange
+     on écrit en noir (9,8:1). En thème sombre l'orange redevient lisible
+     comme texte (9,4:1). */
+
+  --ground:var(--brand-offwhite);
+  --surface:var(--brand-surface);
+  --surface-2:#F6F5F7;
+  --ink:var(--brand-text);
+  --ink-2:var(--brand-darkgrey);
+  --muted:var(--brand-darkgrey);
+  --line:#DEDCE0;
+  --line-strong:#BFBCC2;
+  --on-primary:var(--brand-text);
+
+  /* statuts : palette de marque, séparés par la clarté */
+  --st-oui:var(--brand-primary);   --st-oui-on:var(--brand-text);
+  --st-may:var(--brand-grey);      --st-may-fill:var(--brand-offwhite);  --st-may-on:var(--brand-text);
+  --st-non:var(--brand-black);     --st-non-on:var(--brand-surface);
+  --st-todo:#DCD9DE;
+
+  --f-display:"Jost","Helvetica Neue",Arial,sans-serif;
+  --f-body:"Gotham","Gotham Book","Montserrat","Helvetica Neue",Arial,sans-serif;
+
+  /* échelle typographique de la charte */
+  --t-display:48px; --t-h1:40px; --t-h2:32px; --t-h3:24px;
+  --t-card:18px;    /* pas intermédiaire ajouté pour la densité des cartes */
+  --t-body:16px;    --t-caption:12px;
+
+  --w:min(1240px,100% - 2rem);
+  --shadow:0 1px 2px rgba(4,2,2,.06), 0 12px 28px -22px rgba(4,2,2,.5);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --ground:#0A0909; --surface:#141212; --surface-2:#1C1A1A;
+    --ink:#FDFDFD; --ink-2:#C9C6C6; --muted:#9A9797;
+    --line:#272424; --line-strong:#3C3838;
+    --on-primary:var(--brand-text);
+    --st-may:#767676; --st-may-fill:#242121; --st-may-on:#FDFDFD;
+    --st-non:#FDFDFD; --st-non-on:#0A0909;
+    --st-todo:#2E2B2B;
+    --shadow:0 1px 2px rgba(0,0,0,.5), 0 12px 28px -22px rgba(0,0,0,.95);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --ground:#0A0909; --surface:#141212; --surface-2:#1C1A1A;
+  --ink:#FDFDFD; --ink-2:#C9C6C6; --muted:#9A9797;
+  --line:#272424; --line-strong:#3C3838;
+  --on-primary:var(--brand-text);
+  --st-may:#767676; --st-may-fill:#242121; --st-may-on:#FDFDFD;
+  --st-non:#FDFDFD; --st-non-on:#0A0909;
+  --st-todo:#2E2B2B;
+  --shadow:0 1px 2px rgba(0,0,0,.5), 0 12px 28px -22px rgba(0,0,0,.95);
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--ground);color:var(--ink);
+  font-family:var(--f-body);font-size:var(--t-body);line-height:1.55;
+  -webkit-font-smoothing:antialiased;padding-bottom:5.5rem;
+}
+h1,h2,h3{font-family:var(--f-display);margin:0;line-height:1.1;text-wrap:balance}
+p{margin:0}
+button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--brand-primary);outline-offset:2px}
+.wrap{width:var(--w);margin-inline:auto}
+
+/* ---------- entête ---------- */
+header.mast{background:var(--surface);border-bottom:1px solid var(--line)}
+.mast .wrap{padding:2rem 0 1.5rem;display:flex;flex-direction:column;gap:1.15rem}
+.logo{
+  display:inline-flex;flex-direction:column;gap:.34rem;background:var(--brand-black);
+  padding:.72rem 1.1rem .6rem;width:fit-content;
+}
+.logo .name{
+  font-family:var(--f-display);font-weight:600;font-size:19px;letter-spacing:.42em;
+  color:var(--brand-surface);line-height:1;padding-left:.42em;
+}
+.logo .name b{color:var(--brand-primary);font-weight:600}
+.logo .tag{
+  font-family:var(--f-display);font-weight:400;font-size:8px;letter-spacing:.3em;
+  color:var(--brand-surface);opacity:.85;line-height:1;padding-left:.3em;
+}
+.ctx{font-family:var(--f-display);font-size:var(--t-caption);letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+h1{
+  font-size:clamp(30px,5.2vw,var(--t-display));font-weight:700;
+  letter-spacing:-.02em;text-transform:uppercase;
+}
+h1 span{
+  display:inline-block;
+  background-image:linear-gradient(var(--brand-primary),var(--brand-primary));
+  background-repeat:no-repeat;background-size:100% .16em;background-position:0 92%;
+}
+.intro{color:var(--ink-2);max-width:62ch;font-size:var(--t-body)}
+.intro b{color:var(--ink);font-weight:700}
+
+/* ---------- jauge ---------- */
+.progress{display:flex;flex-direction:column;gap:.6rem;background:var(--surface-2);border:1px solid var(--line);padding:.9rem 1rem}
+.bar{display:flex;height:12px;gap:2px;overflow:hidden}
+.bar span{display:block;transition:width .25s ease;min-width:0}
+.bar .s-oui{background:var(--st-oui)}
+.bar .s-may{background:var(--st-may)}
+.bar .s-non{background:var(--st-non)}
+.bar .s-todo{background:var(--st-todo)}
+.legend{display:flex;flex-wrap:wrap;gap:.3rem 1.4rem;font-family:var(--f-display);font-size:var(--t-caption);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.legend i{width:9px;height:9px;display:inline-block;margin-right:.45rem;vertical-align:-1px}
+.legend .n{font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink);font-size:13px}
+.l-oui i{background:var(--st-oui)} .l-may i{background:var(--st-may)}
+.l-non i{background:var(--st-non)} .l-todo i{background:var(--st-todo)}
+
+/* ---------- filtres ---------- */
+.toolbar{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--ground) 94%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.toolbar .wrap{padding:.6rem 0;display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.flabel{font-family:var(--f-display);font-size:var(--t-caption);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.chip{
+  font-family:var(--f-display);font-size:13px;font-weight:500;letter-spacing:.05em;
+  padding:.36rem .78rem;border:1px solid var(--line-strong);
+  background:var(--surface);color:var(--ink-2);transition:.15s;
+}
+.chip:hover{color:var(--ink);border-color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--brand-black);color:var(--brand-surface);border-color:var(--brand-black)}
+:root[data-theme="dark"] .chip[aria-pressed="true"]{background:var(--ink);color:var(--ground);border-color:var(--ink)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .chip[aria-pressed="true"]{background:var(--ink);color:var(--ground);border-color:var(--ink)}}
+.sep{width:1px;height:20px;background:var(--line);margin:0 .35rem}
+.field{
+  font-family:var(--f-body);font-size:14px;padding:.42rem .65rem;
+  border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);
+}
+.field:hover{border-color:var(--ink-2)}
+#q{flex:1 1 160px;min-width:140px}
+.field::placeholder{color:var(--muted)}
+
+/* ---------- grille ---------- */
+main{padding:1.7rem 0 2rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(335px,1fr));gap:.9rem}
+.card{
+  background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--st-todo);
+  padding:1.05rem 1.1rem;display:flex;flex-direction:column;gap:.6rem;
+  box-shadow:var(--shadow);transition:border-color .18s, background .18s, opacity .18s;
+}
+.card.d-o{border-left-color:var(--st-oui);background:color-mix(in srgb,var(--brand-primary) 9%,var(--surface))}
+.card.d-m{border-left-color:var(--st-may);background:var(--surface-2)}
+.card.d-n{border-left-color:var(--st-non);opacity:.62}
+.card.d-n:hover,.card.d-n:focus-within{opacity:1}
+.meta{display:flex;flex-wrap:wrap;gap:.32rem;align-items:center}
+.tagp,.tagf,.tagr{
+  font-family:var(--f-display);font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;
+  padding:.22rem .48rem;border:1px solid var(--line-strong);color:var(--ink-2);background:transparent;
+}
+.tagf{background:var(--brand-primary);border-color:var(--brand-primary);color:var(--brand-text);font-weight:600}
+.tagr{border-style:dashed;color:var(--muted)}
+.when{margin-left:auto;font-family:var(--f-display);font-size:var(--t-caption);letter-spacing:.08em;color:var(--muted);white-space:nowrap}
+.card h3{font-size:var(--t-card);font-weight:600;letter-spacing:-.008em}
+.angle{font-size:14px;color:var(--ink-2);line-height:1.5}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:.35rem;margin-top:auto;padding-top:.45rem}
+.ch{
+  display:flex;align-items:center;justify-content:center;gap:.32rem;
+  padding:.52rem .25rem;border:1px solid var(--line-strong);
+  background:var(--surface);color:var(--ink-2);
+  font-family:var(--f-display);font-size:13px;font-weight:500;letter-spacing:.03em;transition:.15s;
+}
+.ch .g{font-size:14px;line-height:1}
+.ch:hover{border-color:var(--ink);color:var(--ink)}
+.ch-o[aria-pressed="true"]{background:var(--st-oui);border-color:var(--st-oui);color:var(--st-oui-on);font-weight:600}
+.ch-m[aria-pressed="true"]{background:var(--st-may-fill);border-color:var(--st-may);color:var(--st-may-on);font-weight:600}
+.ch-n[aria-pressed="true"]{background:var(--st-non);border-color:var(--st-non);color:var(--st-non-on);font-weight:600}
+.noteline{display:flex;flex-direction:column;gap:.35rem}
+.notebtn{
+  align-self:flex-start;background:none;border:none;padding:0;color:var(--muted);
+  font-family:var(--f-display);font-size:var(--t-caption);letter-spacing:.12em;text-transform:uppercase;
+  text-decoration:underline;text-underline-offset:3px;
+}
+.notebtn:hover{color:var(--ink)}
+textarea{
+  font-family:var(--f-body);font-size:14px;width:100%;min-height:58px;resize:vertical;
+  padding:.5rem .6rem;border:1px solid var(--line-strong);background:var(--surface-2);color:var(--ink);
+}
+.hidden{display:none}
+.empty{padding:3rem 1rem;text-align:center;color:var(--muted)}
+
+/* ---------- actions ---------- */
+.actions{position:fixed;bottom:0;left:0;right:0;z-index:40;background:color-mix(in srgb,var(--surface) 96%,transparent);backdrop-filter:blur(12px);border-top:3px solid var(--brand-primary)}
+.actions .wrap{padding:.7rem 0;display:flex;flex-wrap:wrap;gap:.45rem;align-items:center}
+.status{font-family:var(--f-display);font-size:13px;letter-spacing:.05em;color:var(--muted);margin-right:auto;font-variant-numeric:tabular-nums}
+.status b{color:var(--ink);font-weight:700}
+.btn{
+  padding:.58rem .95rem;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);
+  font-family:var(--f-display);font-size:13px;font-weight:500;letter-spacing:.09em;text-transform:uppercase;transition:.15s;
+}
+.btn:hover{border-color:var(--ink)}
+.btn-primary{background:var(--brand-primary);border-color:var(--brand-primary);color:var(--on-primary);font-weight:600}
+.btn-primary:hover{filter:brightness(1.06)}
+.btn-ghost{background:none;border-color:transparent;color:var(--muted)}
+.btn-ghost:hover{color:var(--ink);border-color:var(--line)}
+.toast{
+  position:fixed;bottom:5.2rem;left:50%;transform:translateX(-50%) translateY(8px);
+  background:var(--brand-black);color:var(--brand-surface);padding:.65rem 1.1rem;font-size:14px;
+  opacity:0;pointer-events:none;transition:.2s;z-index:60;box-shadow:var(--shadow);max-width:90vw;text-align:center;
+  border-left:4px solid var(--brand-primary);
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+footer{padding:1.4rem 0 1rem;color:var(--muted);font-size:var(--t-caption);border-top:1px solid var(--line);margin-top:2rem;line-height:1.7}
+
+@media (max-width:560px){
+  .grid{grid-template-columns:1fr}
+  .mast .wrap{padding:1.5rem 0 1.1rem}
+  .status{width:100%;margin-bottom:.25rem}
+  .btn{flex:1 1 auto}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<header class="mast">
+  <div class="wrap">
+    <div style="display:flex;align-items:flex-end;gap:1rem;flex-wrap:wrap">
+      <span class="logo">
+        <span class="name">A<b>Ä</b>SGARD</span>
+        <span class="tag">LA VIE AU COIN DU FEU</span>
+      </span>
+      <span class="ctx">Rochefort · Saison de chauffe 2026</span>
+    </div>
+    <h1>Arbitrage des <span>sujets</span></h1>
+    <p class="intro">Voici les sujets social media proposés pour septembre → décembre. Pour chacun : <b>Oui</b> si on le produit, <b>Peut-être</b> si ça se discute, <b>Non</b> si on l'écarte. Ajoutez une note quand vous voulez changer l'angle. Tout est enregistré dans votre navigateur au fur et à mesure — en fin de parcours, cliquez sur <b>Copier mes réponses</b> et renvoyez le texte.</p>
+    <div class="progress">
+      <div class="bar" id="bar" role="img" aria-label="Répartition des arbitrages"></div>
+      <div class="legend">
+        <span class="l-oui"><i></i>Oui <span class="n" id="n-o">0</span></span>
+        <span class="l-may"><i></i>Peut-être <span class="n" id="n-m">0</span></span>
+        <span class="l-non"><i></i>Non <span class="n" id="n-n">0</span></span>
+        <span class="l-todo"><i></i>À arbitrer <span class="n" id="n-r">0</span></span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="wrap">
+    <span class="flabel">Voir</span>
+    <button class="chip" data-k="s" data-v="all" aria-pressed="true">Tous</button>
+    <button class="chip" data-k="s" data-v="todo" aria-pressed="false">À arbitrer</button>
+    <button class="chip" data-k="s" data-v="o" aria-pressed="false">Oui</button>
+    <button class="chip" data-k="s" data-v="m" aria-pressed="false">Peut-être</button>
+    <button class="chip" data-k="s" data-v="n" aria-pressed="false">Non</button>
+    <span class="sep" aria-hidden="true"></span>
+    <select class="field" id="fp" aria-label="Filtrer par pilier">
+      <option value="all">Tous les piliers</option>
+      <option value="P1">P1 · Aides &amp; réglementation</option>
+      <option value="P2">P2 · Argent &amp; énergies</option>
+      <option value="P3">P3 · Qualité de l'air</option>
+      <option value="P4">P4 · Bien choisir</option>
+      <option value="P5">P5 · Vivre avec son poêle</option>
+      <option value="P6">P6 · Produits &amp; nouveautés</option>
+      <option value="P7">P7 · Terrain &amp; preuve</option>
+      <option value="P8">P8 · Confiance</option>
+    </select>
+    <select class="field" id="ff" aria-label="Filtrer par format">
+      <option value="all">Tous les formats</option>
+      <option value="Post">Post</option>
+      <option value="Carrousel">Carrousel</option>
+      <option value="Reel">Reel</option>
+    </select>
+    <input class="field" id="q" type="search" placeholder="Rechercher un sujet…" aria-label="Rechercher un sujet">
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <div class="grid" id="grid"></div>
+    <p class="empty hidden" id="empty">Aucun sujet ne correspond à ce filtre.</p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Sujets issus de la veille sectorielle du 25 août 2026. Les réponses restent dans ce navigateur : rien n'est envoyé automatiquement, il faut copier le résumé ou télécharger le fichier pour le transmettre.</p>
+  </div>
+</footer>
+
+<div class="actions">
+  <div class="wrap">
+    <span class="status" id="status"></span>
+    <button class="btn btn-primary" id="copy">Copier mes réponses</button>
+    <button class="btn" id="csv">Télécharger .csv</button>
+    <button class="btn" id="link">Créer un lien</button>
+    <button class="btn btn-ghost" id="reset">Réinitialiser</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const SUJETS = [{"id":"5ovh0y","t":"Chauffage au bois interdit en 2027 : vrai ou faux ?","a":"La norme ne vise que les appareils neufs mis sur le marché. 51 % des Français croient l'inverse.","p":"P1","f":"Carrousel","r":false,"w":"Sept. S40"},{"id":"op1e11","t":"Flamme Verte 7 étoiles : pourquoi ce label conditionne vos aides","a":"Rendement ≥ 75 %, émissions plafonnées. Pédagogie evergreen.","p":"P1","f":"Carrousel","r":false,"w":"Déc. S51"},{"id":"8pqgax","t":"Passoire thermique et échéance 2028 : le poêle comme geste accessible pour les bailleurs","a":"Cible propriétaires bailleurs, classe F interdite à la location au 1er janvier 2028.","p":"P1","f":"Post","r":false,"w":"Nov. S47"},{"id":"1qbvww","t":"Le nouveau DPE de 2026 change-t-il quelque chose pour le bois ?","a":"Le coefficient électrique est passé de 2,3 à 1,9. Clarifier ce que ça implique, ou non.","p":"P1","f":"Post","r":false,"w":"Déc. S52"},{"id":"djeu4q","t":"Ce qui change pour le chauffage au bois en 2027","a":"À écrire après les arbitrages du PLF 2027.","p":"P1","f":"Carrousel","r":false,"w":"Déc. S53"},{"id":"izvpek","t":"Les 5 questions qu'on nous pose le plus sur les aides","a":"Format FAQ vidéo, découpable en cinq shorts : MaPrimeRénov', CEE, TVA 5,5 %, éco-PTZ.","p":"P1","f":"Reel","r":false,"w":"Sept. S37"},{"id":"yp0z11","t":"Prix des granulés : pourquoi commander maintenant coûte moins cher qu'en décembre","a":"Argument saisonnier direct, chiffré. Le meilleur sujet de septembre côté budget.","p":"P2","f":"Carrousel","r":false,"w":"Sept. S38"},{"id":"g5f7x","t":"Bois, gaz, électricité, fioul : le comparatif de l'hiver 2026-2027","a":"Publier la méthode et la date, c'est ce qui distingue des contenus génériques.","p":"P2","f":"Carrousel","r":false,"w":"Sept. S40"},{"id":"xhiyow","t":"Combien de tonnes de granulés pour ma maison ? (mini-calculateur)","a":"Outil simple sur le site : capte du trafic et des e-mails.","p":"P2","f":"Reel","r":false,"w":"Sept. S38"},{"id":"b31nj6","t":"Le stère de bois en 2026 : prix réel et comment repérer une arnaque au volume","a":"Sujet confiance et budget. Fort en recherche à l'automne.","p":"P2","f":"Reel","r":false,"w":"Sept. S39"},{"id":"9fyb2m","t":"Un an de chauffage au granulé en Charente-Maritime : le vrai budget","a":"Étude de cas locale et chiffrée avec un client réel.","p":"P2","f":"Carrousel","r":false,"w":"Déc. S49"},{"id":"c5whm1","t":"Pompe à chaleur ou poêle à granulés : faut-il vraiment choisir ?","a":"Positionner la complémentarité plutôt que l'affrontement. Sujet à fort arbitrage client.","p":"P2","f":"Post","r":false,"w":"Nov. S48"},{"id":"kw2tau","t":"Foyer ouvert contre poêle récent : la différence en chiffres","a":"Le facteur 10 recommandé par l'ANSES elle-même. Argument central de la filière.","p":"P3","f":"Reel","r":false,"w":"Nov. S45"},{"id":"98tdwp","t":"Bois sec : le geste gratuit qui divise vos émissions","a":"Passer de 25 % à 15 % d'humidité change tout. Démonstration à l'hygromètre.","p":"P3","f":"Reel","r":false,"w":"Oct. S43"},{"id":"1paiot","t":"10 bons gestes pour bien se chauffer au bois cet hiver","a":"Synthèse des recommandations ADEME et ANSES.","p":"P3","f":"Carrousel","r":false,"w":"Oct. S44"},{"id":"dp6ajn","t":"L'allumage inversé en 60 secondes","a":"Le geste qui réduit le plus les fumées au démarrage. Short parfait.","p":"P3","f":"Reel","r":false,"w":"Oct. S43"},{"id":"qmpidi","t":"D'où viennent vos granulés ? La filière française en 3 minutes","a":"85 % de la consommation nationale produite en France.","p":"P3","f":"Reel","r":false,"w":"Déc. S50"},{"id":"11tltq","t":"Diviser ses émissions par dix en changeant d'appareil","a":"Infographie comparative simple.","p":"P3","f":"Post","r":false,"w":"Nov. S45"},{"id":"wxdirc","t":"Quelle puissance pour 80, 100 ou 120 m² — et pourquoi trop gros c'est pire","a":"Le surdimensionnement est l'erreur la plus fréquente et la plus coûteuse.","p":"P4","f":"Carrousel","r":false,"w":"Oct. S42"},{"id":"4hevoa","t":"Insert ou poêle : que faire de ma vieille cheminée ?","a":"Rendement de 15 % à plus de 75 %. Sujet de conversion très efficace.","p":"P4","f":"Carrousel","r":false,"w":"Oct. S41"},{"id":"1p9rex","t":"On dimensionne un poêle chez un client, en conditions réelles","a":"Montre le métier, contre le devis à l'aveugle.","p":"P4","f":"Reel","r":false,"w":"Oct. S42"},{"id":"111ybm","t":"Checklist : 10 points à vérifier avant le premier feu","a":"Le contenu d'ouverture de saison. À publier fin août.","p":"P5","f":"Carrousel","r":false,"w":"Sept. S36"},{"id":"1t1an9","t":"Stocker ses granulés sans les abîmer : les 4 erreurs classiques","a":"Humidité, ventilation, palette au sol. Court, utile, très partagé.","p":"P5","f":"Carrousel","r":false,"w":"Déc. S51"},{"id":"17ub6e","t":"Mon poêle fume : les six causes les plus fréquentes","a":"Evergreen à fort trafic hivernal.","p":"P5","f":"Carrousel","r":false,"w":"Nov. S46"},{"id":"d22pn9","t":"Contrat d'entretien : ce qu'il couvre vraiment","a":"Environ 159 €/an en moyenne. Transparence = conversion.","p":"P5","f":"Post","r":false,"w":"Nov. S48"},{"id":"1jc1of","t":"Le geste du mois — série de plusieurs shorts","a":"Une main, un poêle, un geste. Tournables en une demi-journée.","p":"P5","f":"Reel","r":false,"w":"1×/semaine"},{"id":"m8jjsv","t":"Un ramonage filmé de A à Z","a":"Démystifie l'intervention et vend le rendez-vous.","p":"P5","f":"Reel","r":false,"w":"Sept. S37"},{"id":"xlxcva","t":"Où placer son détecteur de CO (et où surtout pas)","a":"Court, concret, sauve des vies.","p":"P5","f":"Reel","r":false,"w":"Nov. S46"},{"id":"1vbonk","t":"Trois nouveautés repérées à Interclima","a":"Contenu de retour de salon, à chaud.","p":"P6","f":"Reel","r":false,"w":"Oct. S41"},{"id":"1yzvpj","t":"Piloter son poêle depuis son téléphone : utile ou gadget ?","a":"Démystifier la connectivité et la régulation automatique de combustion.","p":"P6","f":"Reel","r":false,"w":"Déc. S52"},{"id":"4694w2","t":"Habiller le mur derrière le poêle : trois solutions vues en chantier","a":"Format déco, très performant sur Instagram et Pinterest.","p":"P6","f":"Carrousel","r":false,"w":"Déc. S51"},{"id":"1johtn","t":"Quel poêle pour une maison de bourg charentaise en pierre ?","a":"Angle local vierge. Fort potentiel de référencement, aucune concurrence sérieuse.","p":"P7","f":"Carrousel","r":false,"w":"Oct. S44"},{"id":"ulh0os","t":"Un poêle dans une résidence secondaire à Ré, Oléron ou Royan","a":"Programmation à distance, hors-gel, zéro gestion de bûches. Cible à fort budget.","p":"P7","f":"Post","r":false,"w":"Déc. S50"},{"id":"f3jun0","t":"Tribu Aäsgard Rochefort : le format maison + histoire","a":"Un client, sa maison, son histoire. L'actif que les comparateurs ne peuvent pas copier.","p":"P7","f":"Reel","r":false,"w":"1×/mois"},{"id":"ve5f0l","t":"Chantier ouvert : avant/après","a":"Commune, modèle, contrainte technique expliquée. Nourrit le local et les réseaux.","p":"P7","f":"Carrousel","r":false,"w":"1×/semaine"},{"id":"ibg1ta","t":"Avis clients Aäsgard Rochefort : ce qu'ils disent vraiment","a":"Reprendre la requête de marque captée par un tiers. À faire en premier.","p":"P7","f":"Carrousel","r":false,"w":"Sept. S39"},{"id":"2ffqp9","t":"RGE Qualibois : comment vérifier que votre installateur l'est vraiment","a":"Argument de réassurance, et prérequis pour les aides.","p":"P8","f":"Reel","r":false,"w":"Nov. S47"},{"id":"idpnj5","t":"Faut-il déclarer son poêle à son assurance ?","a":"Réponse claire, liste des documents. Format court très utile.","p":"P8","f":"Post","r":false,"w":"Nov. S47"},{"id":"15f4x7","t":"Acheter ou vendre une maison avec un poêle : ce qu'il faut vérifier","a":"Vice caché, distance ventouse, conformité DTU 24.1.","p":"P8","f":"Carrousel","r":false,"w":"Automne"},{"id":"1gi45c","t":"Notre équipe technique et le SAV : comment ça se passe après la vente","a":"Angle absent du contenu actuel du réseau, alors que c'est ce que louent les avis.","p":"P8","f":"Reel","r":false,"w":"Déc. S49"}];
+
+const PIL = {P1:"Aides",P2:"Argent",P3:"Air",P4:"Choisir",P5:"Vivre",P6:"Produits",P7:"Terrain",P8:"Confiance"};
+const LABEL = {o:"Oui", m:"Peut-être", n:"Non"};
+const KEY = "aasgard-arbitrage-v2";
+
+let state = {};
+let fS = "all", fP = "all", fF = "all", fQ = "";
+
+function load(){
+  try{
+    const raw = localStorage.getItem(KEY);
+    if(raw) state = JSON.parse(raw) || {};
+  }catch(e){ state = {}; }
+  try{
+    const h = location.hash.replace(/^#r=/, "");
+    if(h){
+      const decoded = decodeURIComponent(escape(atob(h.replace(/-/g,"+").replace(/_/g,"/"))));
+      decoded.split(",").filter(Boolean).forEach(pair => {
+        const [id, d] = pair.split(":");
+        if(id && d) state[id] = Object.assign({}, state[id], {d});
+      });
+      save();
+    }
+  }catch(e){ /* lien illisible : on ignore */ }
+}
+function save(){
+  try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){ /* stockage indisponible */ }
+}
+
+function counts(){
+  const c = {o:0, m:0, n:0, r:0};
+  SUJETS.forEach(s => { const d = state[s.id] && state[s.id].d; if(d) c[d]++; else c.r++; });
+  return c;
+}
+function paintProgress(){
+  const c = counts(), t = SUJETS.length;
+  const seg = [["s-oui",c.o],["s-may",c.m],["s-non",c.n],["s-todo",c.r]];
+  document.getElementById("bar").innerHTML = seg.filter(x => x[1] > 0)
+    .map(x => '<span class="'+x[0]+'" style="width:'+(x[1]/t*100)+'%"></span>').join("");
+  document.getElementById("n-o").textContent = c.o;
+  document.getElementById("n-m").textContent = c.m;
+  document.getElementById("n-n").textContent = c.n;
+  document.getElementById("n-r").textContent = c.r;
+  const done = t - c.r;
+  document.getElementById("status").innerHTML =
+    "<b>" + done + "</b> / " + t + " sujets arbitrés" + (c.r === 0 ? " — c'est complet." : "");
+}
+function esc(s){ return String(s).replace(/[&<>"]/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m])); }
+
+function match(s){
+  const d = (state[s.id] && state[s.id].d) || "";
+  if(fS === "todo" && d) return false;
+  if(["o","m","n"].includes(fS) && d !== fS) return false;
+  if(fP !== "all" && s.p !== fP) return false;
+  if(fF !== "all" && s.f !== fF) return false;
+  if(fQ && !(s.t + " " + s.a).toLowerCase().includes(fQ)) return false;
+  return true;
+}
+
+function render(){
+  const grid = document.getElementById("grid");
+  const rows = SUJETS.filter(match);
+  grid.innerHTML = rows.map(s => {
+    const st = state[s.id] || {};
+    const d = st.d || "";
+    const note = st.c || "";
+    return '<article class="card' + (d ? " d-" + d : "") + '" data-id="' + s.id + '">' +
+      '<div class="meta">' +
+        '<span class="tagp">' + s.p + ' · ' + PIL[s.p] + '</span>' +
+        '<span class="tagf">' + esc(s.f) + '</span>' +
+        (s.r ? '<span class="tagr">Suggestion</span>' : '') +
+        '<span class="when">' + esc(s.w) + '</span>' +
+      '</div>' +
+      '<h3>' + esc(s.t) + '</h3>' +
+      '<p class="angle">' + esc(s.a) + '</p>' +
+      '<div class="choices">' +
+        '<button class="ch ch-o" data-d="o" aria-pressed="' + (d==="o") + '"><span class="g" aria-hidden="true">✓</span>Oui</button>' +
+        '<button class="ch ch-m" data-d="m" aria-pressed="' + (d==="m") + '"><span class="g" aria-hidden="true">?</span>Peut-être</button>' +
+        '<button class="ch ch-n" data-d="n" aria-pressed="' + (d==="n") + '"><span class="g" aria-hidden="true">✕</span>Non</button>' +
+      '</div>' +
+      '<div class="noteline">' +
+        '<button class="notebtn" data-note>' + (note ? "Modifier la note" : "Ajouter une note") + '</button>' +
+        '<textarea class="' + (note ? "" : "hidden") + '" placeholder="Ex. : ok mais recentrer sur la résidence secondaire" aria-label="Note sur ce sujet">' + esc(note) + '</textarea>' +
+      '</div>' +
+    '</article>';
+  }).join("");
+  document.getElementById("empty").classList.toggle("hidden", rows.length > 0);
+  paintProgress();
+}
+
+document.getElementById("grid").addEventListener("click", e => {
+  const card = e.target.closest(".card");
+  if(!card) return;
+  const id = card.dataset.id;
+  const ch = e.target.closest(".ch");
+  if(ch){
+    const cur = (state[id] && state[id].d) || "";
+    const next = cur === ch.dataset.d ? "" : ch.dataset.d;
+    state[id] = Object.assign({}, state[id], {d: next});
+    if(!next) delete state[id].d;
+    save(); render();
+    return;
+  }
+  if(e.target.closest("[data-note]")){
+    const ta = card.querySelector("textarea");
+    ta.classList.toggle("hidden");
+    if(!ta.classList.contains("hidden")) ta.focus();
+  }
+});
+document.getElementById("grid").addEventListener("input", e => {
+  if(e.target.tagName !== "TEXTAREA") return;
+  const id = e.target.closest(".card").dataset.id;
+  state[id] = Object.assign({}, state[id], {c: e.target.value});
+  if(!e.target.value) delete state[id].c;
+  save();
+});
+
+document.querySelectorAll('.chip[data-k="s"]').forEach(b => {
+  b.addEventListener("click", () => {
+    document.querySelectorAll('.chip[data-k="s"]').forEach(x => x.setAttribute("aria-pressed", x === b));
+    fS = b.dataset.v; render();
+  });
+});
+document.getElementById("fp").addEventListener("change", e => { fP = e.target.value; render(); });
+document.getElementById("ff").addEventListener("change", e => { fF = e.target.value; render(); });
+document.getElementById("q").addEventListener("input", e => { fQ = e.target.value.toLowerCase().trim(); render(); });
+
+function toast(msg){
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove("show"), 2600);
+}
+function summary(){
+  const c = counts();
+  const lines = ["ARBITRAGE DES SUJETS — AÄSGARD ROCHEFORT",
+    "Social media · saison de chauffe 2026 · " + (SUJETS.length - c.r) + "/" + SUJETS.length + " arbitrés",
+    "Oui : " + c.o + "  ·  Peut-être : " + c.m + "  ·  Non : " + c.n + "  ·  Non arbitrés : " + c.r, ""];
+  ["o","m","n"].forEach(d => {
+    const rows = SUJETS.filter(s => state[s.id] && state[s.id].d === d);
+    if(!rows.length) return;
+    lines.push("— " + LABEL[d].toUpperCase() + " (" + rows.length + ") —");
+    rows.forEach(s => {
+      const note = state[s.id].c;
+      lines.push("• [" + s.p + " · " + s.f + "] " + s.t + (note ? "\n    note : " + note : ""));
+    });
+    lines.push("");
+  });
+  const rest = SUJETS.filter(s => !(state[s.id] && state[s.id].d));
+  if(rest.length){
+    lines.push("— NON ARBITRÉS (" + rest.length + ") —");
+    rest.forEach(s => lines.push("• [" + s.p + " · " + s.f + "] " + s.t));
+  }
+  return lines.join("\n");
+}
+function copyText(txt, ok){
+  if(navigator.clipboard && window.isSecureContext){
+    navigator.clipboard.writeText(txt).then(() => toast(ok), () => fallback(txt, ok));
+  } else fallback(txt, ok);
+}
+function fallback(txt, ok){
+  const ta = document.createElement("textarea");
+  ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+  document.body.appendChild(ta); ta.select();
+  try{ document.execCommand("copy"); toast(ok); }
+  catch(e){ toast("Copie impossible ici — utilisez le bouton .csv"); }
+  document.body.removeChild(ta);
+}
+document.getElementById("copy").addEventListener("click", () => {
+  copyText(summary(), "Réponses copiées — collez-les dans un mail ou un message.");
+});
+document.getElementById("csv").addEventListener("click", () => {
+  const head = ["Sujet","Angle","Pilier","Format","Quand","Decision","Note"];
+  const esq = v => '"' + String(v == null ? "" : v).replace(/"/g,'""') + '"';
+  const body = SUJETS.map(s => {
+    const st = state[s.id] || {};
+    return [s.t, s.a, s.p + " " + PIL[s.p], s.f, s.w, st.d ? LABEL[st.d] : "", st.c || ""].map(esq).join(";");
+  });
+  const csv = "﻿" + [head.map(esq).join(";")].concat(body).join("\r\n");
+  const url = URL.createObjectURL(new Blob([csv], {type:"text/csv;charset=utf-8"}));
+  const a = document.createElement("a");
+  a.href = url; a.download = "arbitrage-sujets-aasgard.csv";
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
+  toast("Fichier .csv téléchargé.");
+});
+document.getElementById("link").addEventListener("click", () => {
+  const compact = SUJETS.filter(s => state[s.id] && state[s.id].d)
+    .map(s => s.id + ":" + state[s.id].d).join(",");
+  if(!compact){ toast("Arbitrez au moins un sujet d'abord."); return; }
+  const b64 = btoa(unescape(encodeURIComponent(compact))).replace(/\+/g,"-").replace(/\//g,"_");
+  const url = location.origin + location.pathname + "#r=" + b64;
+  history.replaceState(null, "", "#r=" + b64);
+  copyText(url, "Lien copié — il contient vos choix, mais pas les notes.");
+});
+document.getElementById("reset").addEventListener("click", () => {
+  if(!confirm("Effacer tous les arbitrages et toutes les notes ?")) return;
+  state = {};
+  try{ localStorage.removeItem(KEY); }catch(e){}
+  history.replaceState(null, "", location.pathname);
+  render(); toast("Tout a été réinitialisé.");
+});
+
+load();
+render();
+</script>
+</body>
+</html>
